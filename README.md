@@ -18,3 +18,4 @@ details.js điều khiển cờ trên tàu, đèn treo, hoa cỏ và ánh lửa 
 
 Pha lê và bốn đèn treo dùng chung đồng hồ với cờ, hoa và mặt nước. Khi cập nhật mã hiệu ứng, thay tham số phiên bản trong index.html để trình duyệt tải lại các tệp liên quan.
 
+harbor.png là nền bến tàu. island.png cung cấp chất liệu thân tàu. wind.js dựng tàu, cột và buồm trong cùng hệ tọa độ. water.js tính gió, độ cao mặt nước ở mũi và đuôi, góc nghiêng và các vệt phản chiếu từ vị trí đèn trong details.js. Đổi phiên bản CSS và JS cùng lúc khi triển khai.

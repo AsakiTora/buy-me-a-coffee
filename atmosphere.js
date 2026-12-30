@@ -1,5 +1,5 @@
 // The moon, clouds and water share the native island scene coordinates.
-function atmosphere(ctx){
+function atmosphere(ctx,swell){
  let seed=1978
  const random=()=>((seed=16807*seed%2147483647)/2147483647)
  const {PI,sin,cos,abs,pow,max,min}=Math
@@ -85,18 +85,18 @@ function atmosphere(ctx){
  }
  // Perspective wave fronts travelling across the lagoon. Light sources
  // use the actual horizontal positions of the jetty lamps and the cascade.
- const paths=[[53,27,'#f49945'],[155,53,'#ef7a49'],[234,54,'#e64565'],[337,22,'#eda043'],[388,21,'#ffd58a'],[523,46,'#e99851'],[682,64,'#4afffc'],[856,33,'#f8dc91'],[1200,92,'#ff9c92']]
+ const paths=[[682,50,'#4afffc'],[856,33,'#f8dc91'],[1200,92,'#ff9c92']]
  const wavelets=Array.from({length:660},()=>[random()*1520,random(),random()*6.283,random()])
  const shore=new Path2D('M0 695 L619 695 L697 690 L862 689 L961 677 L961 616 L1660 616 L1660 641 L1526 688 L1498 751 L1348 855 L1210 869 L1180 941 L486 941 L415 889 L304 868 L190 859 L172 795 L71 762 L0 704 Z')
  function ocean(t){
   ctx.save();ctx.clip(shore)
   ctx.lineCap='round'
   for(let [x,v,a,w] of wavelets){
-   const phase=a+t*(1.15+w*.87)
+   const phase=a+t*1.89+x*.0072
    const z=v*v, y=(x>963?617:687)+z*(x>963?306:253)
    const amp=.53+z*3.4
    const cx=x+amp*(3*sin(phase*.6)+1.7*cos(phase*.83))
-   const cy=y+amp*(sin(phase+cx*.016)+.36*sin(phase*2))
+   const cy=y+.43*swell(t,x)+amp*(sin(phase+cx*.016)+.36*sin(phase*2))
    const crest=(.5+.5*cos(phase*.84+x*.021))**2
    const length=(2+w*16)*(1+z*1.76)*(.51+crest)
    let strength=.15,col='#6edfff'
@@ -124,4 +124,5 @@ function atmosphere(ctx){
   ctx.restore()
  }
 }
+
 

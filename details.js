@@ -1,6 +1,7 @@
 // Secondary motion in island coordinates. All phases use the shared wind clock.
-function islandDetails(c){
+function islandDetails(c,breeze){
  const {sin,cos,PI,abs,sqrt}=Math, TAU=2*PI
+ const lights=[]
  let seed=403
  const rand=()=>((seed=seed*48271%2147483647)/2147483647)
  const pink=['#ffc5b5','#ff8197','#fa5e98','#e3458a','#ad417c']
@@ -36,10 +37,6 @@ function islandDetails(c){
  }
  // Sky behind the movable fittings, feathered into the painted cloud bank.
  function sky(){
-  for(let x=29;x<139;x+=3){
-   const y=x<61?427+(x-29)*.16:x<110?431:430-(x-110)*.38
-   haze(x,y,x<50?7:12,'#28509a','#28509a00')
-  }
   haze(157,363,34,'#283e71','#283e7100')
   haze(231,421,27,'#384f82','#384f8200')
   for(let i=0;i<6;i++){
@@ -53,10 +50,10 @@ function islandDetails(c){
   const minScale=Math.min(1,length/102)
   let last
   for(let j=0;j<=60;j++){
-   const u=j/60,a=12.5*u-5*t+phase,roll=sin(a*.92+.65)
+   const u=j/60,a=12.5*u-5*t+phase+.52*g,roll=sin(a*.92+.65)
    const z=u*(sin(a)*5+sin(6*u-3*t)*3)
-   const X=x-length*u+u*1.6*cos(a)
-   const Y=y+length*(.15*u+.035*sin(PI*u))+minScale*(u*(4*g+2.1*sin(t*3+phase))+sin(a)*sqrt(u)*4.6)
+   const X=x-length*u*(.97-.04*g)+u*1.6*cos(a)
+   const Y=y+length*(.15*u+.035*sin(PI*u))+minScale*(u*(7*g+.64*sin(t*3+phase))+sin(a)*sqrt(u)*4.6)
    const h=width*(1-(length<50?.31:.84)*u)*(.92+.1*cos(a))+.13*z*minScale
    const v=[X,Y-h,Y+h]
    if(last){
@@ -70,7 +67,7 @@ function islandDetails(c){
   }
  }
  function lantern(x,y,length,r,t,g,k){
-  const swing=.157*sin(t*1.91+k)+.046*sin(t*2.61+k*.7)+.084*g
+  const swing=.188*breeze(t-.055-.01*k)
   const a=x+length*sin(swing),b=y+length*cos(swing)
   const flicker=.72+.18*sin(t*4.1+k)+.08*sin(t*9.1)
   c.save();c.translate(x,y);c.rotate(-swing)
@@ -90,15 +87,16 @@ function islandDetails(c){
   ellipse(-1,3,3,5,.12*sin(t*4),'#ffffdb')
   ellipse(0,17,3,2,0,'#ee9d23');ellipse(3*sin(3*t+k),21,1.4,3,-.37*sin(3*t+k),'#ffc144')
   c.restore()
+  lights.push([a,b,flicker,"lantern"])
   radiance(a,b,r*2.5,flicker*.43)
  }
  function gardens(t,g){
   for(const [x,y,h,k,col] of grass){
-   const tip=h*(.26+.51*g+.26*sin(3*t+x*.064)+.12*cos(t*5+k))
+   const tip=h*(.65*g+.062*cos(t*5+k))
    c.fillStyle=col;c.beginPath();c.moveTo(x-1,y);c.quadraticCurveTo(x,y-h*.79,x+tip,y-h);c.quadraticCurveTo(x+1,y-h*.5,x+1,y);c.fill()
   }
   for(const q of blossoms){
-   const bend=q.h*(.2*g+.134*sin(t*2.7+q.x*.069)+.046*sin(t*3.6+q.phase))
+   const bend=q.h*(.275*g+.022*sin(t*3.6+q.phase))
    const x=q.x+bend,y=q.y-q.h+bend*bend/(2*q.h)
    const angle=.45*sin(t*1.8+q.phase)+bend*.07
    c.strokeStyle='#4f651b99';c.lineWidth=.74;c.beginPath();c.moveTo(q.x,q.y);c.quadraticCurveTo(q.x,y+q.h*.42,x,y);c.stroke()
@@ -119,7 +117,7 @@ function islandDetails(c){
  }
  // Crystal suspended from the right bough, in the same wind field as the lanterns.
  function jewel(t,g){
-  const theta=.132*sin(t*1.69-.42)+.053*g+.019*sin(t*3.2)
+  const theta=.166*breeze(t-.125)
   const pulse=(.5+.5*sin(t*2.54))**2
   const x=711+sin(theta)*126,y=234+cos(theta)*126
   function aura(x,y,r,a){
@@ -144,6 +142,7 @@ function islandDetails(c){
     if(i%4===0)spark(X,Y,6*k+1,k)
    }
   }
+  lights.push([x,y,pulse,"crystal"])
   aura(x,y,88+pulse*40,.22+.48*pulse)
   swarm(false)
   c.save();c.translate(711,234);c.rotate(-theta)
@@ -203,10 +202,17 @@ function islandDetails(c){
   haze(290,254,31,'#34465a','#34465a00')
  }
 
- return (t,g)=>{
+ return (t,g,boat)=>{
+  lights.length=0
   c.save();c.globalCompositeOperation='source-over';c.globalAlpha=1;sky();backplates()
+  c.save();boat.apply(c)
   silk(142,418,114,6.3,t,g,0)
   silk(209,446.5,34,4.1,t,g,1)
+  radiance(39,564,25,.39+.09*sin(t*4))
+  c.restore()
+  for(const [x,y] of [[39,564],[69,620],[146,635],[222,639]]){
+   lights.push([x+boat.x-(y-687)*boat.pitch,y+boat.y+(x-150)*boat.pitch,.51+.12*sin(t*4+x),'ship'])
+  }
   lantern(157,318,45,17,t,g,.8)
   lantern(231,367,54,14,t,g,1.45)
   lantern(292,200,54,15,t,g,3.14)
@@ -217,13 +223,12 @@ function islandDetails(c){
    let z=sin(t*4+x)+.45*sin(t*8+y)
    ellipse(x,y,r*.61,r*.84,0,"rgba(199,70,0,"+(.19-.1*z)+")")
    ellipse(x+z*.95,y-z*.68,1.7,r*.51+z,-.12*z,'#fffbd4')
+   lights.push([x,y,.5+.18*z,"step"])
    radiance(x,y,3.2*r,.31+.18*z)
    radiance(x+6,y+r*2,1.9*r,.19+.09*z)
   }
   c.restore()
+  return lights
  }
 }
-
-
-
 

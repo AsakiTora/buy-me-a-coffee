@@ -4,8 +4,26 @@ window.makeWind = function(canvas){
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
  if(!gl)return drawBreeze(canvas)
  const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true,powerPreference:'low-power'})
- const scene=new T.Scene(),camera=new T.OrthographicCamera(0,900,0,650,.1,600)
+ const scene=new T.Scene(),camera=new T.OrthographicCamera(0,900,0,740,.1,600)
  camera.position.z=340
+ const vessel=new T.Group()
+ const pivot=new T.Group()
+ vessel.position.set(-150,-687,0)
+ pivot.add(vessel);scene.add(pivot)
+ const paint=shipPaint()
+ const map=new T.CanvasTexture(paint.sheet)
+ map.colorSpace=T.SRGBColorSpace
+ const hull=new T.PlaneGeometry(330,310,66,62)
+ const pos=hull.attributes.position,uv=hull.attributes.uv
+ for(let i=0;i<pos.count;i++){
+  const x=uv.getX(i)*330,y=400+(1-uv.getY(i))*310
+  const f=Math.max(0,1-((x-156)/147)**2)
+  const depth=y<580?-16:Math.sqrt(f)*26*Math.sin((y-580)*.025)-16
+  pos.setXYZ(i,x,y,depth)
+ }
+ const hullMesh=new T.Mesh(hull,new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.36}))
+ vessel.add(hullMesh)
+ if(!paint.image.complete)paint.image.addEventListener('load',()=>{paint.draw();map.needsUpdate=true;renderer.render(scene,camera)},{once:true})
  const time={value:0}, gust={value:0}
  let seed=668
  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -23,12 +41,12 @@ window.makeWind = function(canvas){
      float arch=sin(v*3.141593);
      float l=mix(106.-13.*v+21.*arch,173.-5.*v+22.*arch,front);
      float r=mix(182.-6.*v+15.*arch,249.+7.*v+16.*arch,front);
-     float high=mix(456.+26.*u,496.+30.*u,front);
+     float high=mix(453.8+23.87*u,493.5+27.33*u,front);
      float low=mix(579.-8.*u,599.+2.*u,front)-sin(3.141593*u)*mix(9.,17.,front);
-     float lift=sin(time*2.5-3.*v+front+.8*u);
+     float lift=sin(time*2.5-2.*v+.4*front+2.*u);
      float fold=sin(u*25.+sin(v*3.14)*1.3-v*4.+time*2.3);
-     float sway=gust*arch*(4.5+2.4*lift)+v*(2.2*lift+1.3*fold);
-     float depth=arch*(15.+gust*7.+4.*lift)+sin(3.14*u)*7.+fold*1.2;
+     float sway=gust*arch*5.8+v*(.65*lift+.45*fold);
+     float depth=arch*(15.-gust*7.+4.*lift+sin(3.14*u)*7.+fold*1.2);
      world=vec3(mix(l,r,u)+sway,mix(high,low,v)+v*v*(lift*3.2+fold*.7),front*44.+depth);
      gl_Position=projectionMatrix*modelViewMatrix*vec4(world,1.);
     }`,
@@ -48,7 +66,7 @@ window.makeWind = function(canvas){
      gl_FragColor=vec4(c,1.);
     }`
   })
-  const mesh=new T.Mesh(geo,mat);mesh.frustumCulled=false;scene.add(mesh)
+  const mesh=new T.Mesh(geo,mat);mesh.frustumCulled=false;vessel.add(mesh)
  }
  sail(false);sail(true)
  // Paired, folded leaves grow along flexible branch tips.
@@ -87,9 +105,9 @@ window.makeWind = function(canvas){
  void main(){
  vec3 pos=position;
  float wave=time*2.24+motion.x*.019+motion.y*.008;
- float bend=motion.z*(gust+.5*sin(wave));
+ float bend=motion.z*(gust*1.45+.065*sin(wave));
  float turn=sin(wave*2.14+motion.y*.14);
- pos.x+=bend+motion.w*turn*1.85;
+ pos.x+=bend+motion.w*turn*.72;
  pos.y+=bend*.45+sin(wave)*1.4+motion.w*2.1*turn;
  pos.z+=motion.w*turn*2.;
  leaf=tint*(1.+.21*turn);
@@ -99,16 +117,21 @@ window.makeWind = function(canvas){
  #include <colorspace_fragment>
  }`}))
  scene.add(foliage)
- return (t,g)=>{time.value=t;gust.value=g;renderer.render(scene,camera)}
+ return (t,g,boat)=>{
+  time.value=t;gust.value=g
+  pivot.position.set(150+boat.x,687+boat.y,0)
+  pivot.rotation.set(boat.roll,0,boat.pitch,'ZXY')
+  renderer.render(scene,camera)
+ }
 }
 // Canvas fallback for devices where WebGL2 is disabled.
 function drawBreeze(canvas){
  const context=canvas.getContext('2d')
  if(!context)return ()=>{}
- context.scale(1.5,1.5)
- return (t,g)=>{
+ context.scale(1.5,1.5);const paint=shipPaint();if(!paint.image.complete)paint.image.addEventListener("load",()=>{paint.draw();canvas.dispatchEvent(new Event("shipready"))},{once:true})
+ return (t,g,boat)=>{
   const ctx=context
-  ctx.clearRect(0,0,900,650)
+  ctx.clearRect(0,0,900,740)
   for(const [x,y,w] of [[47,196,46],[170,167,48],[340,156,87],[551,136,63],[538,83,42],[687,184,57],[799,245,42],[222,322,30],[142,276,57]]){
    for(let i=0;i<56;i++){
     const a=t*2+x*.024+i*.1
@@ -118,8 +141,9 @@ function drawBreeze(canvas){
     ctx.beginPath();ctx.moveTo(-6,0);ctx.quadraticCurveTo(2,-5,7,0);ctx.quadraticCurveTo(1,5,-6,0);ctx.fill();ctx.restore()
    }
   }
+  ctx.save();boat.apply(ctx);ctx.drawImage(paint.sheet,0,400,330,310)
   for(const [x,y,w,h] of [[106,456,75,122],[171,495,79,105]]){
-   const push=5*g+Math.sin(t*2.6+x)*3
+   const push=5*g+Math.sin(t*2.6+x)*.6
    const fill=ctx.createLinearGradient(x+push,y,x+w+push,y-23)
    ;['#42091e','#ac0a21','#74051d','#be0d2d','#810021','#ef1232','#ab0826'].forEach((col,i)=>fill.addColorStop(i/6,col))
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y+27)
@@ -127,6 +151,39 @@ function drawBreeze(canvas){
    ctx.quadraticCurveTo(x+w*.55,y+h-25+push*.4,x-3,y+h)
    ctx.quadraticCurveTo(x+36+push,y+h*.55,x,y);ctx.fillStyle=fill;ctx.fill()
   }
+  ctx.restore()
  }
+}
+
+
+// Projected hull paint and deck fittings. The pier is a separate static layer.
+function shipPaint(){
+ const image=document.getElementById('shipArt')
+ const sheet=document.createElement('canvas');sheet.width=660;sheet.height=620
+ const c=sheet.getContext('2d')
+ c.scale(2,2);c.translate(0,-400)
+ const lines=[[39,540,91,552],[38,540,92,547],[50,545,92,473],[80,579,92,469],[93,457,138,596],[92,477,104,455],[145,443,100,580],[145,443,174,622],[208,458,162,620],[212,459,239,619],[206,457,297,583],[144,440,206,458],[91,469,144,439],[130,534,161,618],[213,466,261,614],[216,505,194,619],[56,576,92,502]]
+ function draw(){
+  if(!image.naturalWidth)return
+  c.clearRect(0,400,330,310)
+  c.lineCap='round'
+  for(const [x,y,u,v] of lines){
+   c.strokeStyle='#331926bc';c.lineWidth=1.1;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+u)*.5,(y+v)*.5+6,u,v);c.stroke()
+  }
+  function painted(path){
+   c.save();c.clip(new Path2D(path));c.drawImage(image,0,0,1672,941);c.restore()
+  }
+  painted('M90 454 L94 454 L96 590 L88 591 Z M141 405 L145 405 L150 618 L141 618 Z M208 435 L212 435 L217 632 L207 632 Z')
+  painted('M89 492 Q78 531 56 551 L75 549 L112 518 L103 499 Z M130 433 L165 446 L171 459 L129 455 L136 445 Z M182 459 Q201 482 189 498 Q220 497 237 513 Q237 493 229 482 Z')
+  painted('M33 572 L29 555 L38 546 L48 555 L44 571 L41 571 L42 585 L36 585 L37 571 Z M37 536 L94 556 L92 559 L38 541 Z')
+  painted('M29 592 L40 592 L32 581 L50 581 L55 572 L82 574 L91 580 L115 585 L116 591 L135 593 L140 604 L163 609 L161 623 L176 623 L178 618 L205 618 L209 622 L224 620 L225 615 L245 613 Q265 605 283 591 L295 586 L292 580 Q307 577 304 591 L294 599 L291 594 Q282 608 276 617 L272 633 L245 682 L240 690 Q150 694 65 689 Q47 671 47 647 L34 639 L34 625 L38 625 L37 605 L28 599 Z')
+  for(const [x,y,u,v] of [[99,452,185,479],[168,492,257,524],[180,458,234,482],[39,539,91,555],[49,663,32,684]]){
+   for(const [col,w,dy] of [['#281622',3.5,0],['#c27d37',1,-1]]){
+    c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(x,y+dy);c.lineTo(u,v+dy);c.stroke()
+   }
+  }
+ }
+ if(image.complete)draw()
+ return {sheet,image,draw}
 }
 

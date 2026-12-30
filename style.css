@@ -106,9 +106,9 @@ footer{height:86px}
 #seasons button{transition:none}
 /* One coordinate system for the painted scene and the two renderers. */
 .scene{overflow:hidden;background:linear-gradient(#061630,#102954 65%,#071832)}
-.world{position:absolute;left:0;top:50%;transform:translateY(-50%);width:clamp(100vw,177.685svh,109vw);aspect-ratio:1672/941;background:url(island.png) 0 0/100% 100% no-repeat}
+.world{position:absolute;left:0;top:50%;transform:translateY(-50%);width:clamp(100vw,177.685svh,109vw);aspect-ratio:1672/941;background:url(harbor.png) 0 0/100% 100% no-repeat}
 #fx,#wind{position:absolute;left:0;top:0;width:100%;height:100%}
-#wind{width:53.82775%;height:69.07545%}
+#wind{width:53.82775%;height:78.63975%}
 .scene:after{background:linear-gradient(180deg,#000e2788,transparent 17%,transparent 78%,#00132d70)}
 @media(min-width:821px) and (max-aspect-ratio: 163/100){
 .world{mask-image:linear-gradient(transparent,#000 6%,#000 93%,transparent)}
@@ -219,7 +219,7 @@ body.still *{animation:none!important;transition:none!important}
  .world{height:auto;width:100%;top:0;transform:none}
 }
 @media(min-aspect-ratio: 222/100) and (min-width:821px){
- .scene:before{content:"";position:absolute;inset:-30px;background:url(island.png) right center/cover;filter:blur(25px) brightness(.58)}
+ .scene:before{content:"";position:absolute;inset:-30px;background:url(harbor.png) right center/cover;filter:blur(25px) brightness(.58)}
  .world{width:216svh;mask-image:linear-gradient(90deg,black 82%,transparent)}
 }
 @media(max-width:360px){
