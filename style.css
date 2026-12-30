@@ -249,3 +249,15 @@ main .panel{padding-top:34px;container-type:inline-size}
 @container(max-width:245px){.eyebrow{letter-spacing:.55px;font-size:8px;gap:4px}}
 #pay #switch canvas{max-width:328px}
 #switch:hover,#switch:active{filter:none;transform:none}
+
+/* Attenuate painted gold streaks only on the water, below live effects. */
+.world{isolation:isolate}
+.world::before{
+ content:"";position:absolute;pointer-events:none;
+ top:73.43%;left:0;width:39.5%;height:26.57%;
+ background:linear-gradient(90deg,transparent,#244777c4 12%,#103465f3 18%,#133366ee 47%,#4263879e 58%,#153865e6 73%,#1a3a69eb 91%,transparent);
+ mix-blend-mode:darken;
+ mask-image:linear-gradient(180deg,transparent,#000 4%,#000 60%,transparent 96%),linear-gradient(29deg,transparent 30%,#000 39%);
+ mask-composite:intersect;
+}
+

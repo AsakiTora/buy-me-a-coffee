@@ -55,9 +55,9 @@ function mooring(t,g){
 }
 function caustics(c){
  const {sin,cos,PI,pow}=Math
- const shore=new Path2D('M24 704 L118 701 L339 698 L616 698 L709 692 L858 693 L865 941 L482 941 L435 913 L325 875 L207 869 L165 794 L94 773 L24 751 Z')
+ const shore=new Path2D('M24 699 L118 695 L339 693 L616 693 L709 692 L858 693 L865 941 L482 941 L435 913 L325 875 L207 869 L165 794 L94 773 L24 751 Z')
  // Fixed samples follow successive wave crests without random frame noise.
- const stripes=Array.from({length:76},(_,i)=>[(i+.5)/76,i*2.39996,Math.sin(i*31.32)])
+ const stripes=Array.from({length:53},(_,i)=>[(i+.5)/53,i*2.39996,Math.sin(i*31.32)])
  return (t,boat,lights)=>{
   c.save()
   c.globalCompositeOperation='source-over'
@@ -79,20 +79,17 @@ function caustics(c){
   }
   c.restore()
   c.clip(shore)
-  const dusk=c.createLinearGradient(0,696,0,920)
-  dusk.addColorStop(0,'#0216321a');dusk.addColorStop(.42,'#03183250');dusk.addColorStop(1,'#03183200')
-  c.fillStyle=dusk;c.fillRect(0,696,810,224)
-  c.globalCompositeOperation='lighter'
+  c.globalCompositeOperation='screen'
   for(const [x,y,intensity,kind] of lights){
    const gem=kind==='crystal',ship=kind==='ship'
    const top=gem?695:701
-   const span=gem?228:ship?94:Math.min(191,105+(540-y)*.32)
-   const r=gem?31:ship?12:16
-   const power=gem ? .24+.75*intensity : .24+.73*intensity
+   const span=gem?176:ship?53:Math.min(138,85+(540-y)*.17)
+   const r=gem?24:ship?44:14
+   const power=gem ? .06+.36*intensity : ship ? .18 : .12+.41*intensity
    c.save();c.translate(x,top+span*.38);c.scale(r*1.4,span*.71)
    const tint=c.createRadialGradient(0,0,.05,0,0,1)
    tint.addColorStop(0,gem?'#18ddd6':'#ff9624');tint.addColorStop(1,'#00000000')
-   c.globalAlpha=power*.32;c.fillStyle=tint;c.fillRect(-1,-1,2,2);c.restore()
+   c.globalAlpha=power*.17;c.fillStyle=tint;c.fillRect(-1,-1,2,2);c.restore()
    for(const [f,a,j] of stripes){
     const v=f**1.33
     const phase=t*1.89+x*.0072-v*19+a*.17
@@ -101,8 +98,8 @@ function caustics(c){
     const cy=top+span*v+.39*swell(t,x)+sin(phase*1.3+j)*(1+v*2)
     const luster=(.5+.5*cos(phase+a))**2
     const radius=r*(.09+.48*luster)*(.67+v)
-    c.globalAlpha=power*(.14+.85*luster)*(1-v*v)*(.8+.2*j)
-    c.lineWidth=.68+1.27*luster+.73*v
+    c.globalAlpha=power*(.05+.84*luster)*(1-v*v)*(.8+.2*j)
+    c.lineWidth=.57+.97*luster+.46*v
     c.strokeStyle=gem?(luster>.91?'#a5fffa':'#20dcd7'):(luster>.91?'#ffe899':'#ff9823')
     c.beginPath();c.moveTo(cx-radius,cy);c.quadraticCurveTo(cx,cy+j*(.6+v),cx+radius,cy+.6*sin(a));c.stroke()
    }
@@ -116,7 +113,7 @@ const drawAtmosphere=atmosphere(c,swell),drawDetails=islandDetails(c,breeze)
 function render(t){
  const g=breeze(t),boat=mooring(t,g)
  wind(t,g,boat)
- c.clearRect(0,0,1672,941);c.globalCompositeOperation='lighter'
+ c.globalAlpha=1;c.clearRect(0,0,1672,941);c.globalCompositeOperation='lighter'
  drawAtmosphere(t)
  const lights=drawDetails(t,g,boat)
  drawReflections(t,boat,lights)
@@ -194,6 +191,7 @@ new MutationObserver(sync).observe(pay,{attributes:true,attributeFilter:['open']
 document.querySelector('#wind').addEventListener('shipready',()=>render(clock))
 render(clock);motionState()
 })()
+
 
 
 

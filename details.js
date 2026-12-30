@@ -229,9 +229,8 @@ function islandDetails(c,breeze){
   silk(209,446.5,34,4.1,t,g,1)
   radiance(39,564,25,.39+.09*sin(t*4))
   c.restore()
-  for(const [x,y] of [[39,564],[69,620],[146,635],[222,639]]){
-   lights.push([x+boat.x-(y-687)*boat.pitch,y+boat.y+(x-150)*boat.pitch,.51+.12*sin(t*4+x),'ship'])
-  }
+  // One diffuse patch for the cabin, not a bright column for each window.
+  lights.push([123+boat.x+63*boat.pitch,624+boat.y,.35,"ship"])
   lantern(157,318,45,17,t,g,.8)
   lantern(231,367,54,14,t,g,1.45)
   lantern(292,200,54,15,t,g,3.14)
@@ -242,7 +241,6 @@ function islandDetails(c,breeze){
    let z=sin(t*4+x)+.45*sin(t*8+y)
    ellipse(x,y,r*.61,r*.84,0,"rgba(199,70,0,"+(.19-.1*z)+")")
    ellipse(x+z*.95,y-z*.68,1.7,r*.51+z,-.12*z,'#fffbd4')
-   lights.push([x,y,.5+.18*z,"step"])
    radiance(x,y,3.2*r,.31+.18*z)
    radiance(x+6,y+r*2,1.9*r,.19+.09*z)
   }
