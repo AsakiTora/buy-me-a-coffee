@@ -37,12 +37,13 @@ function meteor(t,start,period,x,y,dx,dy,duration){
  dot(u+dx*f,v-dy*f+Math.sin(i*16)*f*22,.85,'#d7faff',(1-f/.38)*a)
  }
 }
-const drawAtmosphere=atmosphere(c)
+const drawAtmosphere=atmosphere(c),drawDetails=islandDetails(c)
 function render(t){
  const g=.7*Math.sin(t*1.54)+.35*Math.sin(t*2.68+.63)+.13*Math.sin(t*4.4)
  wind(t,g)
  c.clearRect(0,0,1672,941);c.globalCompositeOperation='lighter'
  drawAtmosphere(t)
+ drawDetails(t,g)
  meteor(t,0,7.6,827,16,192,111,1.4)
  meteor(t,3.2,7.6,1100,6,282,212,1.65)
  meteor(t,5.8,12,1450,33,242,118,1.32)
@@ -53,7 +54,7 @@ function render(t){
  if(i%8===0)star(x,y,2+w*4,a*.86)
  else dot(x,y,.54+w,'#bae4ff',a*.7)
  }
- for(const [x,y,r] of [[156,363,42],[230,422,35],[290,254,40],[530,365,46],[387,571,30],[338,615,25],[40,566,21]]){
+ for(const [x,y,r] of [[290,254,40],[530,365,46],[387,571,30],[338,615,25],[40,566,21]]){
  const flicker=.21+.07*Math.sin(2.7*t+x)+.035*Math.cos(6*t+y)
  glow(x,y,r,'#ffa633',flicker)
  }
@@ -118,4 +119,5 @@ document.addEventListener('visibilitychange',sync)
 new MutationObserver(sync).observe(pay,{attributes:true,attributeFilter:['open']})
 render(clock);motionState()
 })()
+
 

@@ -14,3 +14,5 @@ Chọn Khám phá cây VietQR 3D, sau đó chạm vào cây hoặc dùng phím S
 
 wind.js dựng buồm và cụm lá bằng Three.js, có phương án Canvas khi thiếu WebGL 2. Tệp này được đóng gói cùng crystal-source.js. water.js điều khiển sao băng, đom đóm, thác, ánh sáng và nhịp gió chung. Dùng nút góc phải để tạm dừng. Nền tự nghỉ khi hộp thanh toán mở hoặc khi chuyển tab.
 atmosphere.js vẽ trăng khuyết, mây và các lớp sóng trên mặt nước. Vùng chuyển động dùng cùng hệ tọa độ với ảnh nền.
+details.js điều khiển cờ trên tàu, đèn treo, hoa cỏ và ánh lửa dọc bậc đá. Các hiệu ứng dùng chung nhịp gió và nút tạm dừng của nền.
+
