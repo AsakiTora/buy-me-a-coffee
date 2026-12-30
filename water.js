@@ -54,12 +54,10 @@ function render(t){
  if(i%8===0)star(x,y,2+w*4,a*.86)
  else dot(x,y,.54+w,'#bae4ff',a*.7)
  }
- for(const [x,y,r] of [[290,254,40],[530,365,46],[387,571,30],[338,615,25],[40,566,21]]){
+ for(const [x,y,r] of [[387,571,30],[338,615,25],[40,566,21]]){
  const flicker=.21+.07*Math.sin(2.7*t+x)+.035*Math.cos(6*t+y)
  glow(x,y,r,'#ffa633',flicker)
  }
- glow(710,362,89,'#3cefff',.2+.13*Math.sin(t*2))
- for(const [x,y,i] of [[674,360,0],[710,422,1],[746,359,2],[705,313,3]])star(x,y,12,Math.max(0,Math.cos(t*1.7-i*1.57))**9*.95)
  // Local pools of fireflies around the flower beds.
  for(let i=0;i<33;i++){
  const [u,v,w]=seeds[i],y=i%2?461:541,x=i%2?711:407
@@ -119,5 +117,6 @@ document.addEventListener('visibilitychange',sync)
 new MutationObserver(sync).observe(pay,{attributes:true,attributeFilter:['open']})
 render(clock);motionState()
 })()
+
 
 

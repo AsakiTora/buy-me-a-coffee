@@ -70,7 +70,7 @@ function islandDetails(c){
   }
  }
  function lantern(x,y,length,r,t,g,k){
-  const swing=.096*sin(t*1.91+k)+.043*sin(t*2.61+k*.7)+.058*g
+  const swing=.157*sin(t*1.91+k)+.046*sin(t*2.61+k*.7)+.084*g
   const a=x+length*sin(swing),b=y+length*cos(swing)
   const flicker=.72+.18*sin(t*4.1+k)+.08*sin(t*9.1)
   c.save();c.translate(x,y);c.rotate(-swing)
@@ -94,11 +94,11 @@ function islandDetails(c){
  }
  function gardens(t,g){
   for(const [x,y,h,k,col] of grass){
-   const tip=h*(.26+.39*g+.26*sin(3*t+x*.064)+.12*cos(t*5+k))
+   const tip=h*(.26+.51*g+.26*sin(3*t+x*.064)+.12*cos(t*5+k))
    c.fillStyle=col;c.beginPath();c.moveTo(x-1,y);c.quadraticCurveTo(x,y-h*.79,x+tip,y-h);c.quadraticCurveTo(x+1,y-h*.5,x+1,y);c.fill()
   }
   for(const q of blossoms){
-   const bend=q.h*(.144*g+.094*sin(t*2.7+q.x*.069)+.046*sin(t*3.6+q.phase))
+   const bend=q.h*(.2*g+.134*sin(t*2.7+q.x*.069)+.046*sin(t*3.6+q.phase))
    const x=q.x+bend,y=q.y-q.h+bend*bend/(2*q.h)
    const angle=.45*sin(t*1.8+q.phase)+bend*.07
    c.strokeStyle='#4f651b99';c.lineWidth=.74;c.beginPath();c.moveTo(q.x,q.y);c.quadraticCurveTo(q.x,y+q.h*.42,x,y);c.stroke()
@@ -117,12 +117,101 @@ function islandDetails(c){
   }
   c.globalAlpha=1
  }
+ // Crystal suspended from the right bough, in the same wind field as the lanterns.
+ function jewel(t,g){
+  const theta=.132*sin(t*1.69-.42)+.053*g+.019*sin(t*3.2)
+  const pulse=(.5+.5*sin(t*2.54))**2
+  const x=711+sin(theta)*126,y=234+cos(theta)*126
+  function aura(x,y,r,a){
+   const grad=c.createRadialGradient(x,y,0,x,y,r)
+   grad.addColorStop(0,'#c0ffff');grad.addColorStop(.28,'#2cfff2b9');grad.addColorStop(1,'#00cce500')
+   c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;c.fillStyle=grad;c.fillRect(x-r,y-r,r*2,r*2);c.restore()
+  }
+  function spark(x,y,r,a){
+   c.save();c.globalAlpha=a;c.fillStyle='#ecffff';c.translate(x,y)
+   c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(.09*r,-.1*r,.77*r,0);c.quadraticCurveTo(.09*r,.1*r,0,r);c.quadraticCurveTo(-.09*r,.1*r,-.77*r,0);c.quadraticCurveTo(-.09*r,-.1*r,0,-r);c.fill();c.restore()
+  }
+  function swarm(front){
+   for(let i=0;i<38;i++){
+    const p=(i*.618+t*(.095+.018*(i%5)))%1
+    const a=TAU*p+3.12*i+.36*sin(i+t)
+    if((sin(a)>0)!==front)continue
+    const d=46+23*(.5+.5*cos(13*i+t*.8))
+    const X=x+d*cos(a),Y=y+19*sin(a)+65-130*p+8*sin(4*p+i)
+    const k=sin(PI*p)*(.68+.32*cos(4*t+i)),r=(front?1.55:1.12)+.6*cos(10*i)
+    aura(X,Y,6*r,k*.55)
+    ellipse(X,Y,r,r,0,i%4?'#b7fff7':'#ffec95')
+    if(i%4===0)spark(X,Y,6*k+1,k)
+   }
+  }
+  aura(x,y,88+pulse*40,.22+.48*pulse)
+  swarm(false)
+  c.save();c.translate(711,234);c.rotate(-theta)
+  c.strokeStyle='#94500f';c.lineWidth=2.6
+  for(let j=0;j<6;j++){
+   c.beginPath();c.ellipse(0,9+j*9,j%2?2.4:4.1,5.6,0,0,TAU)
+   c.strokeStyle='#874709';c.lineWidth=3.2;c.stroke()
+   c.strokeStyle='#ffda70';c.lineWidth=1.35;c.stroke()
+  }
+  c.translate(0,126)
+  const top=[0,-59],tip=[0,63],turn=sin(.91*t)*5
+  const rim=[[-37,0],[-17+turn,1],[turn,0],[18+turn,-1],[37,0]]
+  function facet(a,b,d,col,highlight){
+   const paint=c.createLinearGradient(a[0],a[1],b[0],b[1])
+   paint.addColorStop(0,highlight);paint.addColorStop(.68,col);paint.addColorStop(1,highlight)
+   c.fillStyle=paint;c.strokeStyle='#c7fff7';c.lineWidth=1.2
+   c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.closePath();c.fill();c.stroke()
+  }
+  for(let i=0;i<4;i++){
+   facet(top,rim[i],rim[i+1],['#00cacc','#1efbe6','#00b3cc','#51faec'][i],i%2?'#aafff8':'#53e7ec')
+   facet(tip,rim[i],rim[i+1],['#03b8d1','#11e6db','#00d8e2','#00a9cc'][i],i%2?'#77fff7':'#c4ffff')
+  }
+  c.strokeStyle='#fff8aa';c.lineWidth=2
+  c.beginPath();c.moveTo(-37,0);c.lineTo(...top);c.lineTo(37,0);c.stroke()
+  for(let j of [-1,1]){
+   c.beginPath();c.moveTo(0,-76);c.quadraticCurveTo(24*j,-60,18*j,-44);c.quadraticCurveTo(10*j,-58,0,-55)
+   c.fillStyle='#cb7715';c.fill();c.strokeStyle='#ffde73';c.stroke()
+  }
+  ellipse(0,-63,5,7,0,'#ffc455');ellipse(0,-63,2.5,4,0,'#ffeec2')
+  aura(turn,0,43,.22+.69*pulse)
+  spark(turn,0,14+16*pulse,.96)
+  spark(-37,0,4+9*pulse,.9);spark(0,63,4+10*pulse,.86)
+  c.restore()
+  swarm(true)
+ }
+ // Soft sky fill behind each moving chain. Keep nearby branches untouched.
+
+ const mist=document.createElement("canvas")
+ mist.width=172;mist.height=210
+ const m=mist.getContext("2d")
+ const under=m.createLinearGradient(0,0,0,210)
+ under.addColorStop(0,"#0a3157");under.addColorStop(.45,"#135177");under.addColorStop(1,"#257599")
+ m.fillStyle=under;m.fillRect(0,0,172,210)
+ m.globalCompositeOperation="destination-in"
+ m.translate(86,110);m.scale(.76,1)
+ const blend=m.createRadialGradient(0,0,71,0,0,108)
+ blend.addColorStop(0,"#000");blend.addColorStop(1,"#0000")
+ m.fillStyle=blend;m.fillRect(-120,-120,240,240)
+ function backplates(){
+  for(let j=0;j<10;j++){
+   haze(711,260+j*6,11+j*.9,'#0b3861','#0b386100')
+  }
+  c.drawImage(mist,624,249)
+  for(let j=0;j<8;j++)haze(530,307+j*5,7,'#173e6c','#173e6c00')
+  haze(530,366,32,'#26487a','#26487a00')
+  for(let j=0;j<7;j++)haze(292,211+j*4,6,'#244450','#24445000')
+  haze(290,254,31,'#34465a','#34465a00')
+ }
+
  return (t,g)=>{
-  c.save();c.globalCompositeOperation='source-over';c.globalAlpha=1;sky()
+  c.save();c.globalCompositeOperation='source-over';c.globalAlpha=1;sky();backplates()
   silk(142,418,114,6.3,t,g,0)
   silk(209,446.5,34,4.1,t,g,1)
   lantern(157,318,45,17,t,g,.8)
   lantern(231,367,54,14,t,g,1.45)
+  lantern(292,200,54,15,t,g,3.14)
+  lantern(530,294,72,17,t,g,2.24)
+  jewel(t,g)
   gardens(t,g)
   for(const [x,y,r] of [[337,615,8],[388,570,11],[495,532,7]]){
    let z=sin(t*4+x)+.45*sin(t*8+y)
@@ -134,5 +223,7 @@ function islandDetails(c){
   c.restore()
  }
 }
+
+
 
 

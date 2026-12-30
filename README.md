@@ -16,3 +16,5 @@ wind.js dựng buồm và cụm lá bằng Three.js, có phương án Canvas khi
 atmosphere.js vẽ trăng khuyết, mây và các lớp sóng trên mặt nước. Vùng chuyển động dùng cùng hệ tọa độ với ảnh nền.
 details.js điều khiển cờ trên tàu, đèn treo, hoa cỏ và ánh lửa dọc bậc đá. Các hiệu ứng dùng chung nhịp gió và nút tạm dừng của nền.
 
+Pha lê và bốn đèn treo dùng chung đồng hồ với cờ, hoa và mặt nước. Khi cập nhật mã hiệu ứng, thay tham số phiên bản trong index.html để trình duyệt tải lại các tệp liên quan.
+
