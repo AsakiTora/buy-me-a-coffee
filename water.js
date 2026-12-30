@@ -136,9 +136,9 @@ function render(t){
  }
  // Local pools of fireflies around the flower beds.
  for(let i=0;i<33;i++){
- const [u,v,w]=seeds[i],y=i%2?461:541,x=i%2?711:407
+ const [u,v,w]=seeds[i],y=i%2?465:541,x=i%2?761:407
  let a=(.5+.5*Math.sin(t*(1+v)+u*60))**2
- let X=x+(u-.5)*227+Math.sin(t+w*50)*16+g*5,Y=y-82*v-15*Math.sin(t*.76+u*24)
+ let X=x+(u-.5)*(i%2?84:227)+Math.sin(t+w*50)*10+g*5,Y=y-(i%2?24:82)*v-8*Math.sin(t*.76+u*24)
  glow(X,Y,7,'#ffab28',a*.63);dot(X,Y,.9+w,'#ffdc75',a)
  }
  // Drifting leaflets detach near the outermost twigs.

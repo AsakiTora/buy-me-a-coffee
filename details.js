@@ -15,10 +15,26 @@ function islandDetails(c,breeze){
   }
  }
  blossoms.sort((a,b)=>b.h-a.h)
- for(const [x,y,w,slope] of [[692,466,69,.02],[779,468,22,.25],[321,534,70,-.14],[412,521,40,.16],[516,517,67,-.19],[571,487,61,-.15],[562,610,99,.09],[604,611,30,.32]]){
-  for(let i=0;i<w*.72;i++){
-   const u=rand()*w
-   grass.push([x+u,y+slope*u+rand()*4,3+rand()*10,rand()*6,rand()>.5?'#b7d738':'#7fa82a'])
+ // Root polylines follow the top of each moss shelf on harbor.png.
+ // Leave a margin at both ends for blades to bend without crossing the cliff.
+ const shelves=[
+  [[692,467],[716,468],[738,469]],
+  [[766,472],[783,473],[793,475]],
+  [[350,531],[373,526],[389,523]],
+  [[405,522],[425,523],[441,529]],
+  [[519,508],[544,504],[566,497]],
+  [[581,479],[605,475],[627,472]],
+  [[490,604],[522,606],[546,607]],
+  [[564,607],[587,610],[604,612],[617,616],[627,620]]
+ ]
+ for(const edge of shelves){
+  for(let j=1;j<edge.length;j++){
+   const [left,y0]=edge[j-1], [right,y1]=edge[j]
+   for(let x=left;x<right;x+=1.3+rand()*1.6){
+    const y=y0+(y1-y0)*(x-left)/(right-left)+rand()*2
+    const h=Math.min(4+rand()*7,4+Math.min(x-edge[0][0],edge.at(-1)[0]-x))
+    grass.push([x,y,h,rand()*TAU,rand()>.5?'#a0bd31':'#749027'])
+   }
   }
  }
  function ellipse(x,y,w,h,rot,col){
@@ -119,7 +135,10 @@ function islandDetails(c,breeze){
  function jewel(t,g){
   const theta=.166*breeze(t-.125)
   const pulse=(.5+.5*sin(t*2.54))**2
-  const x=711+sin(theta)*126,y=234+cos(theta)*126
+  const turn=sin(.91*t)*5
+  // Attach light, sparkles and facets to the same local pivot.
+  c.save();c.translate(711,234);c.rotate(-theta);c.translate(0,126)
+  const center=c.getTransform().transformPoint({x:turn,y:0})
   function aura(x,y,r,a){
    const grad=c.createRadialGradient(x,y,0,x,y,r)
    grad.addColorStop(0,'#c0ffff');grad.addColorStop(.28,'#2cfff2b9');grad.addColorStop(1,'#00cce500')
@@ -135,17 +154,17 @@ function islandDetails(c,breeze){
     const a=TAU*p+3.12*i+.36*sin(i+t)
     if((sin(a)>0)!==front)continue
     const d=46+23*(.5+.5*cos(13*i+t*.8))
-    const X=x+d*cos(a),Y=y+19*sin(a)+65-130*p+8*sin(4*p+i)
+    const X=turn+d*cos(a),Y=19*sin(a)+65-130*p+8*sin(4*p+i)
     const k=sin(PI*p)*(.68+.32*cos(4*t+i)),r=(front?1.55:1.12)+.6*cos(10*i)
     aura(X,Y,6*r,k*.55)
-    ellipse(X,Y,r,r,0,i%4?'#b7fff7':'#ffec95')
+    c.globalAlpha=k;ellipse(X,Y,r,r,0,i%4?'#b7fff7':'#ffec95');c.globalAlpha=1
     if(i%4===0)spark(X,Y,6*k+1,k)
    }
   }
-  lights.push([x,y,pulse,"crystal"])
-  aura(x,y,88+pulse*40,.22+.48*pulse)
+  lights.push([center.x,center.y,pulse,"crystal"])
+  aura(turn,0,88+pulse*40,.22+.48*pulse)
   swarm(false)
-  c.save();c.translate(711,234);c.rotate(-theta)
+  c.translate(0,-126)
   c.strokeStyle='#94500f';c.lineWidth=2.6
   for(let j=0;j<6;j++){
    c.beginPath();c.ellipse(0,9+j*9,j%2?2.4:4.1,5.6,0,0,TAU)
@@ -153,7 +172,7 @@ function islandDetails(c,breeze){
    c.strokeStyle='#ffda70';c.lineWidth=1.35;c.stroke()
   }
   c.translate(0,126)
-  const top=[0,-59],tip=[0,63],turn=sin(.91*t)*5
+  const top=[0,-59],tip=[0,63]
   const rim=[[-37,0],[-17+turn,1],[turn,0],[18+turn,-1],[37,0]]
   function facet(a,b,d,col,highlight){
    const paint=c.createLinearGradient(a[0],a[1],b[0],b[1])
@@ -175,8 +194,8 @@ function islandDetails(c,breeze){
   aura(turn,0,43,.22+.69*pulse)
   spark(turn,0,14+16*pulse,.96)
   spark(-37,0,4+9*pulse,.9);spark(0,63,4+10*pulse,.86)
-  c.restore()
   swarm(true)
+  c.restore()
  }
  // Soft sky fill behind each moving chain. Keep nearby branches untouched.
 
@@ -184,11 +203,11 @@ function islandDetails(c,breeze){
  mist.width=172;mist.height=210
  const m=mist.getContext("2d")
  const under=m.createLinearGradient(0,0,0,210)
- under.addColorStop(0,"#0a3157");under.addColorStop(.45,"#135177");under.addColorStop(1,"#257599")
+ under.addColorStop(0,"#0a3157");under.addColorStop(.45,"#124686");under.addColorStop(1,"#245e9c")
  m.fillStyle=under;m.fillRect(0,0,172,210)
  m.globalCompositeOperation="destination-in"
- m.translate(86,110);m.scale(.76,1)
- const blend=m.createRadialGradient(0,0,71,0,0,108)
+ m.translate(86,110);m.scale(.8,1)
+ const blend=m.createRadialGradient(0,0,68,0,0,99)
  blend.addColorStop(0,"#000");blend.addColorStop(1,"#0000")
  m.fillStyle=blend;m.fillRect(-120,-120,240,240)
  function backplates(){
