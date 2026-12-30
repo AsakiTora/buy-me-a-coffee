@@ -247,3 +247,5 @@ main .panel{padding-top:34px;container-type:inline-size}
 .eyebrow:before,.eyebrow:after{min-width:0;flex:1 1 0;max-width:48px}
 @media(max-width:820px){main .panel{padding-top:31px}}
 @container(max-width:245px){.eyebrow{letter-spacing:.55px;font-size:8px;gap:4px}}
+#pay #switch canvas{max-width:328px}
+#switch:hover,#switch:active{filter:none;transform:none}
