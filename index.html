@@ -1,0 +1,226 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đảo Tinh Thể • Donate cho AsakiTora</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="scene" aria-hidden="true"><div class="world"><canvas id="wind" width="1350" height="975"></canvas><canvas id="fx" width="1672" height="941"></canvas></div></div>
+<header><div class="brand"><b>
+<svg aria-hidden="true"
+  class="lucide lucide-sword"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 19-6-6" />
+  <path d="m5 21-2-2" />
+  <path d="m8 16-4 4" />
+  <path d="M9.5 17.5 20.414 6.586A2 2 0 0 0 21 5.172V3h-2.172a2 2 0 0 0-1.414.586L6.5 14.5" />
+</svg>
+</b>AsakiTora</div>
+<nav><button id="music" aria-pressed="false" aria-label="Nhạc nền Shore">
+<svg aria-hidden="true"
+  class="lucide lucide-music"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" />
+  <circle cx="18" cy="16" r="3" />
+  <circle cx="6" cy="19" r="3" />
+</svg>
+<span>Bật nhạc</span></button><button id="motion" aria-label="Hiệu ứng nền">
+<svg aria-hidden="true"
+  class="lucide lucide-pause"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg>
+</button></nav></header>
+<main>
+<section class="panel">
+<div class="crest">✦</div>
+<div class="eyebrow"><span>ASAKITORA</span><b aria-hidden="true">✦</b><span>INDIE DEV</span></div>
+<h1>Tiếp sức cho dev</h1>
+<p>Cảm ơn bạn đã cùng mình làm game!</p>
+<form>
+<div class="label">Chọn quà ủng hộ</div>
+<div class="gifts">
+<button type="button" data-value="20000"><i></i>Bình máu<strong>20.000₫</strong></button>
+<button type="button" data-value="50000"><i></i>Tinh thể<strong>50.000₫</strong></button>
+<button type="button" data-value="100000"><i></i>Rương vàng<strong>100.000₫</strong></button>
+</div>
+<div class="pair"><div><label for="amount">Số tiền</label><div id="custom"><input type="text" id="amount" aria-label="Số tiền tuỳ chọn" autocomplete="off" placeholder="Tuỳ chọn" maxlength="13" inputmode="numeric"><b>₫</b></div></div><div>
+<label for="bank">Ngân hàng nhận</label>
+<div class="field">
+<svg aria-hidden="true"
+  class="lucide lucide-landmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 18v-7" />
+  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
+  <path d="M14 18v-7" />
+  <path d="M18 18v-7" />
+  <path d="M3 22h18" />
+  <path d="M6 18v-7" />
+</svg>
+<select id="bank"><option>TPBank</option><option>Techcombank</option><option>VietinBank</option><option>ACB</option></select>
+<svg aria-hidden="true"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</div>
+</div></div><button class="gold">
+<svg aria-hidden="true"
+  class="lucide lucide-qr-code"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="5" height="5" x="3" y="3" rx="1" />
+  <rect width="5" height="5" x="16" y="3" rx="1" />
+  <rect width="5" height="5" x="3" y="16" rx="1" />
+  <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+  <path d="M21 21v.01" />
+  <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+  <path d="M3 12h.01" />
+  <path d="M12 3h.01" />
+  <path d="M12 16v.01" />
+  <path d="M16 12h1" />
+  <path d="M21 12v.01" />
+  <path d="M12 21v-1" />
+</svg>
+<span>Tạo mã QR</span></button>
+</form>
+<button id="tree">
+<svg aria-hidden="true"
+  class="lucide lucide-trees"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0" />
+  <path d="M7 16v6" />
+  <path d="M13 19v3" />
+  <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />
+</svg>
+ Khám phá cây VietQR 3D</button>
+</section>
+</main>
+<footer aria-hidden="true"></footer>
+<dialog aria-label="VietQR ủng hộ" id="pay" class="panel">
+<button class="close" aria-label="Đóng">
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+<h2>Quét mã ủng hộ</h2><p id="total"></p>
+<button id="switch" type="button"><canvas id="leaves" width="640" height="640" aria-label="Cây VietQR"></canvas>
+<canvas id="code" aria-label="Mã VietQR"></canvas><span></span></button>
+<div id="seasons" role="group" aria-label="Chọn mùa"><button aria-pressed="false">✿ Xuân</button><button aria-pressed="false">☀ Hạ</button><button aria-pressed="false">❧ Thu</button><button aria-pressed="true">❄ Đông</button></div>
+<strong>PHAM DUC CANH</strong><button id="copy"><span></span> 
+<svg aria-hidden="true"
+  class="lucide lucide-copy"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+</button>
+<p>Kiểm tra người nhận trong ứng dụng ngân hàng trước khi xác nhận.</p>
+<a class="gold" id="save" download="AsakiTora.png">
+<svg aria-hidden="true"
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+ Tải mã QR</a><button id="classic">Mã QR tiêu chuẩn</button>
+</dialog>
+
+<div role="status" hidden></div>
+<script src="qr.js"></script><script src="crystal.js"></script><script src="app.js"></script><script src="atmosphere.js"></script><script src="water.js"></script>
+</body></html>
+
+
+
+
